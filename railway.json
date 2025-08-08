@@ -1,0 +1,35 @@
+{
+  "name": "saok-erp",
+  "plugins": [],
+  "services": [
+    {
+      "name": "backend",
+      "path": "backend",
+      "start": "./start.sh",
+      "envs": [
+        {
+          "name": "DATABASE_URL",
+          "from": "DATABASE_URL"
+        },
+        {
+          "name": "SECRET_KEY",
+          "from": "SECRET_KEY"
+        },
+        {
+          "name": "ACCESS_TOKEN_EXPIRE_MINUTES",
+          "from": "ACCESS_TOKEN_EXPIRE_MINUTES"
+        },
+        {
+          "name": "ALLOW_ORIGINS",
+          "from": "ALLOW_ORIGINS"
+        }
+      ]
+    },
+    {
+      "name": "frontend",
+      "path": "frontend",
+      "build": "npm install && npm run build",
+      "static": true
+    }
+  ]
+}
